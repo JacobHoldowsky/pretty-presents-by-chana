@@ -10,6 +10,14 @@ export const DESIGNS = [
   { id: "black-label", name: "Black Label", note: "Her black logo, evening luxury" },
 ];
 
+// Round two: variations on Ribbon, the chosen direction.
+export const RIBBON_VARIANTS = [
+  { id: "ribbon", name: "2A Classic" },
+  { id: "ribbon-gift-box", name: "2B Gift Box" },
+  { id: "ribbon-gold", name: "2C Gold" },
+  { id: "ribbon-photo", name: "2D Photo" },
+];
+
 // Carried over from the previous site.
 export const TESTIMONIALS = [
   {
@@ -87,11 +95,12 @@ export function DesignSwitcher({ current }) {
   return (
     <div className="design-switcher" role="navigation" aria-label="Design directions">
       <span>Design</span>
-      {DESIGNS.map((d, i) => (
+      {(current.startsWith("ribbon") ? RIBBON_VARIANTS : DESIGNS.map((d, i) => ({ id: d.id, name: `${i + 1}. ${d.name}` }))).map((d) => (
         <Link key={d.id} to={`/designs/${d.id}`} aria-current={d.id === current ? "page" : undefined}>
-          {i + 1}. {d.name}
+          {d.name}
         </Link>
       ))}
+      {current.startsWith("ribbon") && <Link to="/designs/atelier">Others</Link>}
     </div>
   );
 }
