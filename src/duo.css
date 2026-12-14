@@ -1,0 +1,122 @@
+/* Duo: the chosen look. A deep teal and gold top over a bright paper page, with ink
+   outlines, solid colour shadows and rounded shapes. Loaded after styles.css. */
+:root {
+  --paper: #fbf6ee;
+  --mist: #f3ebdd;
+  --line: #ddd2c0;
+  --teal-deep: #166f85;
+  --night: #0c4656;
+  --gold: #dcb96d;
+  --blush: #f4d9cf;
+  --display: "Montserrat Variable", "Avenir Next", Arial, sans-serif;
+  --body: "Montserrat Variable", "Avenir Next", Arial, sans-serif;
+}
+body { font-size: 15.5px; }
+h1, h2 { text-transform: uppercase; font-weight: 800; letter-spacing: 0; }
+h1 { color: var(--teal); font-size: clamp(2rem, 4.4vw, 3.4rem); }
+h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); }
+h3 { font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+.eyebrow { font-weight: 700; color: var(--teal-deep); }
+.lede { color: var(--ink); }
+
+/* Buttons and controls */
+.btn { border-radius: 999px; border-width: 2px; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.12em; transition: transform 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary:hover { background: var(--teal); }
+.btn-quiet { border-color: var(--ink); background: var(--ink); color: #fff; font-size: 0.7rem; }
+.btn-quiet:hover { background: var(--teal); border-color: var(--teal); }
+.link-arrow { font-weight: 700; border-bottom-width: 2px; }
+.chip { border: 2px solid var(--ink); border-radius: 999px; font-weight: 600; }
+.chip:hover { background: var(--blush); }
+.sort select { border: 2px solid var(--ink); border-radius: 999px; padding: 0 16px; background: #fff; }
+.qty { border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: #fff; }
+.field input, .field textarea { border: 2px solid var(--ink); border-radius: 14px; }
+.opt legend, .field label { font-weight: 700; }
+.seg span { border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 600; }
+.seg input:checked + span { background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--gold); }
+
+/* Header and footer */
+.site-header { background: var(--teal-deep); color: #fff; border-bottom: 0; backdrop-filter: none; }
+.announce { background: var(--night); color: #fff; }
+.announce span { color: var(--gold); }
+.site-nav a { font-weight: 600; font-size: 0.8rem; letter-spacing: 0.12em; border-bottom-width: 2px; }
+.site-nav a:hover, .site-nav a.active { border-bottom-color: var(--gold); }
+.bag-btn { padding: 0 16px; background: #fff; color: var(--teal-deep); border-radius: 999px; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.1em; }
+.bag-count { background: none; color: inherit; min-width: 0; padding: 0; font-size: inherit; font-weight: 800; }
+.site-header :focus-visible { outline-color: #fff; }
+.site-footer { background: var(--night); }
+.site-footer h2 { color: var(--gold); font-weight: 800; }
+
+/* Product cards: arched frames with a solid shadow */
+.card-media { border: 2px solid var(--ink); border-radius: 999px 999px 18px 18px; box-shadow: 8px 8px 0 var(--teal); transition: transform 0.25s, box-shadow 0.25s; }
+.card:nth-child(3n + 2) .card-media { box-shadow: 8px 8px 0 var(--gold); }
+.card:nth-child(3n) .card-media { box-shadow: 8px 8px 0 var(--blush); }
+.card:hover .card-media { transform: translate(-3px, -3px); }
+.card-media img { padding: 13%; }
+.card-body { padding-top: 24px; }
+.card h3 a:hover { color: var(--teal); }
+.price, .pdp-price { font-weight: 300; color: var(--teal); }
+.price { font-size: 1.25rem; }
+.tile { border: 2px solid var(--ink); border-radius: 22px; box-shadow: 6px 6px 0 var(--gold); transition: transform 0.25s; }
+.tile:hover { transform: translate(-3px, -3px); }
+.tile span { background: var(--blush); border-top: 2px solid var(--ink); font-weight: 700; }
+
+/* Product page */
+.pdp-media { border: 2px solid var(--ink); border-radius: 999px 999px 26px 26px; box-shadow: 14px 14px 0 var(--gold); overflow: hidden; }
+.pdp-media img { padding: 13%; }
+.pdp-info h1 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); }
+.pdp-price { font-size: 1.9rem; }
+.mini-head { font-weight: 800; }
+.terms li::before { height: 2px; background: var(--gold); }
+.steps li::before { border-width: 2px; font-weight: 700; background: #fff; }
+
+/* Checkout, bag and panels */
+.panel { border: 2px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--blush); }
+.panel h2, .summary h2, .drawer-head h2 { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.04em; }
+.step { background: var(--teal); font-weight: 700; }
+.method { border: 2px solid var(--line); border-radius: 16px; background: #fff; }
+.method:has(input:checked) { border-color: var(--ink); box-shadow: 5px 5px 0 var(--gold); }
+.method-text strong { font-weight: 700; }
+.method-fee { font-weight: 300; color: var(--teal); font-size: 1.2rem; }
+.summary { background: #fff; border: 2px solid var(--ink); border-radius: 22px; box-shadow: 10px 10px 0 var(--teal); }
+.summary-lines img, .line img { border: 2px solid var(--ink); border-radius: 12px; }
+.sum-row.total, .drawer-foot .sum-row { font-weight: 800; }
+.line-top { font-weight: 700; font-size: 0.98rem; }
+.contact-card { border: 2px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--gold); transition: transform 0.25s; }
+.contact-card:nth-child(2) { box-shadow: 8px 8px 0 var(--teal); }
+.contact-card:nth-child(3) { box-shadow: 8px 8px 0 var(--blush); }
+.contact-card:hover { transform: translate(-3px, -3px); }
+.contact-card h2 { font-size: 1.15rem; font-weight: 800; }
+.split-art img, .about-art img { border: 2px solid var(--ink); border-radius: 999px 999px 18px 18px; box-shadow: 8px 8px 0 var(--gold); }
+.split-art img:last-child, .about-art img:last-child { box-shadow: 8px 8px 0 var(--teal); }
+.facts dt { font-weight: 800; }
+.faq summary { font-weight: 700; font-size: 1.02rem; }
+.faq, .faq details { border-color: var(--ink); }
+.faq { border-top-width: 2px; }
+.insta { background: var(--blush); }
+.rail button { border: 2px solid var(--ink); border-radius: 999px 999px 18px 18px; }
+.rail button:nth-child(even) { border-radius: 18px 18px 999px 999px; }
+.lightbox { background: rgba(12, 70, 86, 0.97); }
+.fab { background: var(--teal-deep); box-shadow: 4px 4px 0 var(--ink); }
+.fab:hover { background: var(--ink); }
+
+/* Home page pieces that sit under the Duo top */
+.home-duo h2 strong { display: inline; }
+.home-duo .r4-cut-byo, .home-duo .r4-cut-quotes { margin-top: clamp(56px, 8vw, 104px); }
+.home-duo .faq-wrap { padding-bottom: clamp(56px, 8vw, 104px); }
+.home-duo .insta { margin-top: 0; }
+.home-duo .section-head h2 { color: var(--teal); }
+
+@media (max-width: 760px) {
+  .site-nav { background: var(--teal-deep); border-bottom: 0; }
+  .site-nav a { border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
+  .bag-btn { padding: 0 12px; }
+  .card-media { box-shadow: 5px 5px 0 var(--teal); }
+  .pdp-media { box-shadow: 8px 8px 0 var(--gold); margin-right: 8px; }
+  .panel, .summary { box-shadow: 5px 5px 0 var(--blush); }
+  .summary { box-shadow: 5px 5px 0 var(--teal); }
+}
+
+/* Pages that set their own heading colours */
+.d-ribbon h1, .d-black h1 { color: inherit; }
+.home-duo .section-head h2 { font-weight: 800; }

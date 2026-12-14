@@ -1,8 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "@fontsource-variable/jost";
-import "@fontsource-variable/figtree";
+import "@fontsource-variable/montserrat";
 import "./styles.css";
+import "./duo.css";
 import App from "./App";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));

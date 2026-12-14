@@ -37,7 +37,7 @@ function Header() {
           {menuOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
         <Link to="/" className="brand" aria-label="Pretty Presents by Chana, home">
-          <img src="/img/wordmark-ink.png" alt="" width="687" height="268" />
+          <img src="/img/wordmark-white.png" alt="" width="687" height="268" />
         </Link>
         <nav id="site-nav" className={menuOpen ? "site-nav open" : "site-nav"} aria-label="Main">
           {LINKS.map((l) => (

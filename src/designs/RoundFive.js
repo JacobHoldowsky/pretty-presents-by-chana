@@ -55,7 +55,7 @@ const Collection = () => (
   </>
 );
 
-const CutByo = () => (
+export const CutByo = () => (
   <section className="r4-cut-byo">
     <div className="rb-wrap rb-byo-grid">
       <div className="r4-cut-byo-art" aria-hidden="true">
@@ -74,7 +74,7 @@ const CutByo = () => (
   </section>
 );
 
-const CutQuotes = () => (
+export const CutQuotes = () => (
   <section className="r4-cut-quotes">
     <div className="rb-wrap">
       <h2>
@@ -143,21 +143,28 @@ export function BlendNight() {
   );
 }
 
+// The top of the Duo homepage: orbit hero, tape, the ribbon of gifts and the delivery terms.
+export const DuoTop = () => (
+  <>
+    <section className="r5-hero r5-hero-split">
+      <div className="rb-wrap r5-split r5-split-flip">
+        <Copy />
+        <DialStage full />
+      </div>
+    </section>
+    <Tape />
+    <Collection />
+    <RibbonTerms />
+  </>
+);
+
 // 5C Duo: a teal-and-gold orbit hero on top of a bright page, joined by a gold ribbon.
 export function BlendDuo() {
   useTitle("Design 5C: Duo");
   return (
     <div className="d-ribbon r4-cutout r5 r5-light r5-duo">
       <RibbonHeader home="/designs/r5-duo" />
-      <section className="r5-hero r5-hero-split">
-        <div className="rb-wrap r5-split r5-split-flip">
-          <Copy />
-          <DialStage full />
-        </div>
-      </section>
-      <Tape />
-      <Collection />
-      <RibbonTerms />
+      <DuoTop />
       <CutByo />
       <CutQuotes />
       <RibbonFooter />
