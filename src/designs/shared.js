@@ -16,6 +16,7 @@ export const RIBBON_VARIANTS = [
   { id: "ribbon-gift-box", name: "2B Gift Box" },
   { id: "ribbon-gold", name: "2C Gold" },
   { id: "ribbon-photo", name: "2D Photo" },
+  { id: "gold-sealed", name: "Round 3" },
 ];
 
 // Carried over from the previous site.
@@ -36,6 +37,14 @@ export const NAV = [
   { to: "/corporate", label: "Corporate" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
+];
+
+// Round three: bolder takes on 2C Gold Ribbon.
+export const GOLD_VARIANTS = [
+  { id: "ribbon-gold", name: "2C Gold" },
+  { id: "gold-sealed", name: "3A Sealed" },
+  { id: "gold-orbit", name: "3B Orbit" },
+  { id: "gold-gala", name: "3C Gala" },
 ];
 
 export function DesignNav({ className }) {
@@ -92,15 +101,17 @@ export function Credit() {
 
 // Review-only bar for comparing directions. Remove with the /designs routes before launch.
 export function DesignSwitcher({ current }) {
+  const isGold = current.startsWith("gold-");
+  const isRibbon = !isGold && current.startsWith("ribbon");
   return (
     <div className="design-switcher" role="navigation" aria-label="Design directions">
       <span>Design</span>
-      {(current.startsWith("ribbon") ? RIBBON_VARIANTS : DESIGNS.map((d, i) => ({ id: d.id, name: `${i + 1}. ${d.name}` }))).map((d) => (
+      {(isGold ? GOLD_VARIANTS : isRibbon ? RIBBON_VARIANTS : DESIGNS.map((d, i) => ({ id: d.id, name: `${i + 1}. ${d.name}` }))).map((d) => (
         <Link key={d.id} to={`/designs/${d.id}`} aria-current={d.id === current ? "page" : undefined}>
           {d.name}
         </Link>
       ))}
-      {current.startsWith("ribbon") && <Link to="/designs/atelier">Others</Link>}
+      {isGold ? <Link to="/designs/ribbon">Round 2</Link> : isRibbon ? <Link to="/designs/atelier">Round 1</Link> : null}
     </div>
   );
 }

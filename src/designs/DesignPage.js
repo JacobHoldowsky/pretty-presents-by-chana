@@ -7,6 +7,7 @@ import NotFound from "../pages/NotFound";
 import Ribbon from "./Ribbon";
 import BlackLabel from "./BlackLabel";
 import { RibbonGiftBox, RibbonGold, RibbonPhoto } from "./RibbonVariants";
+import { GoldGala, GoldOrbit, GoldSealed } from "./GoldVariants";
 import { DesignSwitcher } from "./shared";
 import "./designs.css";
 
@@ -26,6 +27,9 @@ function DesignPage() {
   else if (id === "ribbon-gift-box") body = <RibbonGiftBox />;
   else if (id === "ribbon-gold") body = <RibbonGold />;
   else if (id === "ribbon-photo") body = <RibbonPhoto />;
+  else if (id === "gold-sealed") body = <GoldSealed />;
+  else if (id === "gold-orbit") body = <GoldOrbit />;
+  else if (id === "gold-gala") body = <GoldGala />;
   else
     return (
       <>
