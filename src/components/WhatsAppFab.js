@@ -5,7 +5,7 @@ import { WhatsAppIcon } from "./Icons";
 
 function WhatsAppFab() {
   const { pathname } = useLocation();
-  if (pathname === "/checkout") return null;
+  if (pathname === "/checkout" || pathname.startsWith("/designs/")) return null;
   return (
     <a className="fab" href={whatsappLink()} target="_blank" rel="noopener noreferrer" aria-label="Message Chana on WhatsApp">
       <WhatsAppIcon />

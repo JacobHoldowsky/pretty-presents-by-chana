@@ -1,0 +1,97 @@
+import React from "react";
+import { Link, NavLink } from "react-router-dom";
+import { SITE, whatsappLink } from "../data/site";
+import { useCart } from "../lib/CartContext";
+import { BagIcon, InstagramIcon, PhoneIcon, WhatsAppIcon } from "../components/Icons";
+
+export const DESIGNS = [
+  { id: "atelier", name: "Atelier", note: "Light, airy gallery" },
+  { id: "ribbon", name: "Ribbon", note: "Her teal catalog cards, turned up" },
+  { id: "black-label", name: "Black Label", note: "Her black logo, evening luxury" },
+];
+
+// Carried over from the previous site.
+export const TESTIMONIALS = [
+  {
+    text: "I used Chana's gift company for my corporate Purim gifts! They were delivered super promptly and all of my gifts were loved and appreciated! Everyone said how unique it was and that the presentation was gorgeous! I'll definitely order again.",
+    author: "Pamela F.",
+  },
+  {
+    text: "What I love about Pretty Presents is their creativity and that I’m able to customize my gift packages. It’s easy to place an order and they ship by the next day!",
+    author: "Dina H.",
+  },
+];
+
+export const NAV = [
+  { to: "/catalog", label: "Shop" },
+  { to: "/gift/build-your-own", label: "Build your own" },
+  { to: "/corporate", label: "Corporate" },
+  { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
+];
+
+export function DesignNav({ className }) {
+  return (
+    <nav className={className} aria-label="Main">
+      {NAV.map((l) => (
+        <NavLink key={l.to} to={l.to}>
+          {l.label}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
+export function BagButton({ className }) {
+  const { count, openDrawer } = useCart();
+  return (
+    <button type="button" className={className} onClick={openDrawer} aria-label={`Open bag, ${count} ${count === 1 ? "item" : "items"}`}>
+      <BagIcon /> <span>Bag</span> <b>{count}</b>
+    </button>
+  );
+}
+
+export function ContactLinks() {
+  return (
+    <>
+      <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+        <WhatsAppIcon /> WhatsApp
+      </a>
+      <a href={SITE.phoneHref}>
+        <PhoneIcon /> {SITE.phoneDisplay}
+      </a>
+      <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">
+        <InstagramIcon /> {SITE.instagramHandle}
+      </a>
+    </>
+  );
+}
+
+export function Credit() {
+  return (
+    <>
+      <p>&copy; {new Date().getFullYear()} Pretty Presents by Chana. All rights reserved.</p>
+      <p>
+        Website built and maintained by{" "}
+        <a href="https://www.linkedin.com/in/jacob-holdowsky-2b0baa103" target="_blank" rel="noopener noreferrer">
+          UXilityPRO
+        </a>
+        .
+      </p>
+    </>
+  );
+}
+
+// Review-only bar for comparing directions. Remove with the /designs routes before launch.
+export function DesignSwitcher({ current }) {
+  return (
+    <div className="design-switcher" role="navigation" aria-label="Design directions">
+      <span>Design</span>
+      {DESIGNS.map((d, i) => (
+        <Link key={d.id} to={`/designs/${d.id}`} aria-current={d.id === current ? "page" : undefined}>
+          {i + 1}. {d.name}
+        </Link>
+      ))}
+    </div>
+  );
+}

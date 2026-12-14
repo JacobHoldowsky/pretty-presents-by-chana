@@ -14,6 +14,7 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import Corporate from "./pages/Corporate";
 import WhatsAppFab from "./components/WhatsAppFab";
+import DesignPage from "./designs/DesignPage";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -21,6 +22,28 @@ function ScrollToTop() {
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
+}
+
+function Shop() {
+  return (
+    <>
+      <Header />
+      <main id="main">
+        <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/catalog" element={<Catalog />} />
+        <Route path="/gift/:slug" element={<Product />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/order-sent" element={<OrderSent />} />
+        <Route path="/corporate" element={<Corporate />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
+  );
 }
 
 function App() {
@@ -31,21 +54,11 @@ function App() {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <Header />
-        <main id="main">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/catalog" element={<Catalog />} />
-            <Route path="/gift/:slug" element={<Product />} />
-            <Route path="/checkout" element={<Checkout />} />
-            <Route path="/order-sent" element={<OrderSent />} />
-            <Route path="/corporate" element={<Corporate />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-        <Footer />
+        <Routes>
+          {/* Review-only design directions; they bring their own header and footer. */}
+          <Route path="/designs/:id" element={<main id="main"><DesignPage /></main>} />
+          <Route path="*" element={<Shop />} />
+        </Routes>
         <WhatsAppFab />
         <CartDrawer />
       </CartProvider>
