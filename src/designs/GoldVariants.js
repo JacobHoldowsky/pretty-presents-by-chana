@@ -22,7 +22,7 @@ const Plate = ({ slug, className = "" }) => (
   </span>
 );
 
-function PlateCard({ product: p, index }) {
+export function PlateCard({ product: p, index }) {
   return (
     <article className="rg-card">
       {index !== undefined && <span className="rg-index">{String(index + 1).padStart(2, "0")}</span>}

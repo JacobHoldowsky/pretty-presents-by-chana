@@ -45,6 +45,15 @@ export const GOLD_VARIANTS = [
   { id: "gold-sealed", name: "3A Sealed" },
   { id: "gold-orbit", name: "3B Orbit" },
   { id: "gold-gala", name: "3C Gala" },
+  { id: "r4-dial", name: "Round 4" },
+];
+
+// Round four: new concepts in the spirit of 3B Orbit.
+export const ROUND_FOUR = [
+  { id: "gold-orbit", name: "3B Orbit" },
+  { id: "r4-dial", name: "4A Dial" },
+  { id: "r4-cutout", name: "4B Cutout" },
+  { id: "r4-trail", name: "4C Trail" },
 ];
 
 export function DesignNav({ className }) {
@@ -101,17 +110,18 @@ export function Credit() {
 
 // Review-only bar for comparing directions. Remove with the /designs routes before launch.
 export function DesignSwitcher({ current }) {
+  const isFour = current.startsWith("r4-");
   const isGold = current.startsWith("gold-");
   const isRibbon = !isGold && current.startsWith("ribbon");
   return (
     <div className="design-switcher" role="navigation" aria-label="Design directions">
       <span>Design</span>
-      {(isGold ? GOLD_VARIANTS : isRibbon ? RIBBON_VARIANTS : DESIGNS.map((d, i) => ({ id: d.id, name: `${i + 1}. ${d.name}` }))).map((d) => (
+      {(isFour ? ROUND_FOUR : isGold ? GOLD_VARIANTS : isRibbon ? RIBBON_VARIANTS : DESIGNS.map((d, i) => ({ id: d.id, name: `${i + 1}. ${d.name}` }))).map((d) => (
         <Link key={d.id} to={`/designs/${d.id}`} aria-current={d.id === current ? "page" : undefined}>
           {d.name}
         </Link>
       ))}
-      {isGold ? <Link to="/designs/ribbon">Round 2</Link> : isRibbon ? <Link to="/designs/atelier">Round 1</Link> : null}
+      {isFour ? <Link to="/designs/gold-sealed">Round 3</Link> : isGold ? <Link to="/designs/ribbon">Round 2</Link> : isRibbon ? <Link to="/designs/atelier">Round 1</Link> : null}
     </div>
   );
 }
