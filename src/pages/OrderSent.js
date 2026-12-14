@@ -43,18 +43,25 @@ function OrderSent() {
     <div className="wrap page narrow">
       <header className="page-head">
         <p className="eyebrow">Order {order.reference}</p>
-        <h1>One step left: press send in WhatsApp</h1>
-        <p className="lede">
-          {order.name ? `Thank you, ${order.name.split(" ")[0]}. ` : ""}
-          Your order opened in WhatsApp as a message to Chana. It’s placed once
-          you send it. She’ll reply to confirm
-          {order.feeKnown ? "" : " the shipping rate"} and arrange payment.
-        </p>
+        <h1>{order.paid ? "Thank you. Your order is in" : "One step left: press send in WhatsApp"}</h1>
+        {order.paid ? (
+          <p className="lede">
+            {order.name ? `Thank you, ${order.name.split(" ")[0]}. ` : ""}
+            Your payment went through (demo mode, nothing was charged) and Chana has your order. She’ll be in touch to confirm the details.
+          </p>
+        ) : (
+          <p className="lede">
+            {order.name ? `Thank you, ${order.name.split(" ")[0]}. ` : ""}
+            Your order opened in WhatsApp as a message to Chana. It’s placed once
+            you send it. She’ll reply to confirm
+            {order.feeKnown ? "" : " the shipping rate"} and arrange payment.
+          </p>
+        )}
       </header>
 
       <div className="btn-row">
         <a className="btn btn-primary" href={order.url} target="_blank" rel="noopener noreferrer">
-          Open WhatsApp again
+          {order.paid ? "Message Chana on WhatsApp" : "Open WhatsApp again"}
         </a>
         <button type="button" className="btn btn-ghost" onClick={copy}>
           {copied ? "Copied" : "Copy order text"}
@@ -82,7 +89,7 @@ function OrderSent() {
           <span>{order.methodLabel}</span>
         </div>
         <div className="sum-row total">
-          <span>{order.feeKnown ? "Total" : "Total before shipping"}</span>
+          <span>{order.paid ? "Paid (demo)" : order.feeKnown ? "Total" : "Total before shipping"}</span>
           <span className="num">{money(order.total)}</span>
         </div>
       </section>

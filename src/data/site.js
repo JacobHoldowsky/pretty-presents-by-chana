@@ -1,6 +1,7 @@
 // Contact details carried over unchanged from the previous site.
 export const SITE = {
   name: "Pretty Presents by Chana",
+  url: "https://prettypresentsbychana.com",
   phoneDisplay: "845-269-8649",
   phoneHref: "tel:+18452698649",
   whatsappNumber: "18452698649",

@@ -15,4 +15,9 @@ Storefront for Pretty Presents by Chana: catalog, bag and checkout. Built with C
 
 Custom gift and corporate requests (`src/components/InquiryForm.js`) also go to WhatsApp.
 
-Checkout sends the finished order to Chana as a pre-filled WhatsApp message; payment is arranged with her directly. No card payments are taken on the site.
+Checkout offers two ways to pay: a card step that is **demo only** (nothing is charged; the test card is pre-filled) or sending the order to Chana as a pre-filled WhatsApp message. Every order and request is also saved to a demo order book.
+
+- `/dashboard`: Chana's order dashboard (status, paid vs to bill, payment requests). Demo: orders are stored in the browser (`src/lib/orders.js`), with sample orders to start.
+- `scripts/seo.mjs` runs after each build and writes a real HTML page per route (title, description, social tags, structured data), plus `sitemap.xml`. The site address used there comes from `SITE.url` in `src/data/site.js`.
+
+Before launch: replace the demo card step with a real payment provider, move orders to a server behind a login, and remove the `/designs` review pages.

@@ -11,7 +11,7 @@ function ProductCard({ product }) {
   return (
     <article className="card">
       <Link to={`/gift/${product.slug}`} className="card-media" tabIndex={-1} aria-hidden="true">
-        <img src={productImage(product.slug)} alt="" width="900" height="900" loading="lazy" />
+        <img src={productImage(product.slug)} alt={`${product.name} gift package`} width="900" height="900" loading="lazy" />
       </Link>
       <div className="card-body">
         <p className="eyebrow">{product.category}</p>

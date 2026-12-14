@@ -82,7 +82,7 @@ function Product() {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [options, setOptions] = useState({});
-  useTitle(slug === BUILD_YOUR_OWN.slug ? "Build your own gift" : product ? product.name : "Page not found");
+  useTitle(slug === BUILD_YOUR_OWN.slug ? "Build your own gift" : product ? `${product.name} Gift Package, ${money(product.price)}` : "Page not found");
 
   if (slug === BUILD_YOUR_OWN.slug) return <BuildYourOwn />;
   if (!product) return <NotFound />;
@@ -104,20 +104,6 @@ function Product() {
 
   return (
     <div className="wrap page" key={product.slug}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Product",
-            name: product.name,
-            description: `${product.blurb} Includes: ${product.contents.join(", ")}.`,
-            image: productImage(product.slug),
-            brand: { "@type": "Brand", name: "Pretty Presents by Chana" },
-            offers: { "@type": "Offer", price: product.price, priceCurrency: "USD" },
-          }),
-        }}
-      />
       <Crumbs name={product.name} />
       <div className="pdp">
         <div className="pdp-media">

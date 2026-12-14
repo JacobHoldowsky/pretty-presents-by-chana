@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { SITE, whatsappLink } from "../data/site";
-import { buildInquiry } from "../lib/order";
+import { buildInquiry, makeReference } from "../lib/order";
+import { addOrder } from "../lib/orders";
 import Field from "./Field";
 
 // fields: [{ name, label, type?, required?, hint?, wide?, rows?, min?, inputMode? }]
@@ -11,6 +12,24 @@ function InquiryForm({ idPrefix, heading, fields, submitLabel }) {
   const onSubmit = (e) => {
     e.preventDefault();
     const url = whatsappLink(buildInquiry(heading, fields.map((f) => [f.label, values[f.name]])));
+    // Requests land in Chana's order book as "to bill" until she quotes them.
+    addOrder({
+      reference: makeReference(),
+      kind: "request",
+      createdAt: new Date().toISOString(),
+      customer: { name: (values.name || "").trim(), phone: (values.phone || "").trim(), email: "" },
+      lines: [],
+      details: [["Request", heading], ...fields.map((f) => [f.label.replace(/\?$/, ""), (values[f.name] || "").trim()]).filter(([, v]) => v)],
+      deliveryLabel: "To be arranged",
+      address: "",
+      neededBy: "",
+      giftMessage: "",
+      notes: "",
+      total: null,
+      totalFinal: false,
+      payment: { status: "to-bill", method: "Quote to send" },
+      status: "new",
+    });
     window.open(url, "_blank", "noopener");
     setSentUrl(url);
   };

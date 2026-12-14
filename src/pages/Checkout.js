@@ -6,6 +6,7 @@ import { useCart } from "../lib/CartContext";
 import Field from "../components/Field";
 import useTitle from "../lib/useTitle";
 import { buildOrderMessage, EMPTY_FORM, makeReference, money, totals } from "../lib/order";
+import { addOrder } from "../lib/orders";
 
 const FORM_KEY = "ppc-checkout-v1";
 export const LAST_ORDER_KEY = "ppc-last-order-v1";
@@ -27,6 +28,7 @@ function Checkout() {
   const { lines, clear } = useCart();
   const navigate = useNavigate();
   const [form, setForm] = useState(loadForm);
+  const [pay, setPay] = useState("card");
   useTitle("Checkout");
 
   const update = (patch) =>
@@ -59,17 +61,39 @@ function Checkout() {
   }
 
   const t = totals(lines, form.delivery);
+  // A card can only be charged once the total is final; shipping is quoted by Chana first.
+  const byCard = pay === "card" && t.feeKnown;
 
   const onSubmit = (e) => {
     e.preventDefault();
     const reference = makeReference();
     const message = buildOrderMessage({ reference, lines, form });
     const url = whatsappLink(message);
+    const now = new Date().toISOString();
+    addOrder({
+      reference,
+      kind: "order",
+      createdAt: now,
+      customer: { name: form.name.trim(), phone: form.phone.trim(), email: form.email.trim() },
+      lines: lines.map((l) => ({ name: l.product.name, qty: l.qty, lineTotal: l.lineTotal, options: l.optionList })),
+      deliveryLabel: t.method.label,
+      address: t.method.needsAddress
+        ? [form.recipient.trim(), form.address1.trim(), form.address2.trim(), `${form.city.trim()}, ${form.state.trim()} ${form.zip.trim()}`].filter(Boolean).join(", ")
+        : "",
+      neededBy: form.neededBy,
+      giftMessage: form.giftMessage.trim(),
+      notes: form.notes.trim(),
+      total: t.total,
+      totalFinal: t.feeKnown,
+      payment: byCard ? { status: "paid", method: "Card (demo)", paidAt: now } : { status: "to-bill", method: "Arranged with Chana" },
+      status: "new",
+    });
     try {
       window.sessionStorage.setItem(
         LAST_ORDER_KEY,
         JSON.stringify({
           reference,
+          paid: byCard,
           message,
           url,
           name: form.name.trim(),
@@ -83,7 +107,7 @@ function Checkout() {
     } catch {
       /* ignore */
     }
-    window.open(url, "_blank", "noopener");
+    if (!byCard) window.open(url, "_blank", "noopener");
     clear();
     navigate("/order-sent");
   };
@@ -175,6 +199,45 @@ function Checkout() {
               <textarea {...bind("notes")} rows={2} maxLength={300} />
             </Field>
           </section>
+
+          <section className="panel">
+            <h2><span className="step">4</span> Payment</h2>
+            <div className="methods" role="radiogroup" aria-label="Payment method">
+              <label className="method">
+                <input type="radio" name="pay" value="card" checked={byCard} disabled={!t.feeKnown} onChange={() => setPay("card")} />
+                <span className="method-text">
+                  <strong>Pay by card</strong>
+                  <span>{t.feeKnown ? "Pay now and your order is confirmed." : "Available once Chana confirms the shipping rate."}</span>
+                </span>
+                <span className="demo-tag">Demo</span>
+              </label>
+              <label className="method">
+                <input type="radio" name="pay" value="whatsapp" checked={!byCard} onChange={() => setPay("whatsapp")} />
+                <span className="method-text">
+                  <strong>Arrange payment with Chana</strong>
+                  <span>Send your order on WhatsApp and she’ll confirm and bill you.</span>
+                </span>
+              </label>
+            </div>
+            {byCard && (
+              <div className="demo-card">
+                <p className="demo-note">
+                  <strong>Demo mode. No card is charged.</strong> This shows how card payment will work. The test card below is filled in for you.
+                </p>
+                <div className="fields three">
+                  <Field id="co-card" label="Card number">
+                    <input id="co-card" type="text" value="4242 4242 4242 4242" readOnly />
+                  </Field>
+                  <Field id="co-exp" label="Expires">
+                    <input id="co-exp" type="text" value="12 / 34" readOnly />
+                  </Field>
+                  <Field id="co-cvc" label="CVC">
+                    <input id="co-cvc" type="text" value="123" readOnly />
+                  </Field>
+                </div>
+              </div>
+            )}
+          </section>
         </div>
 
         <aside className="summary" aria-label="Order summary">
@@ -210,11 +273,12 @@ function Checkout() {
             <span className="num">{money(t.total)}</span>
           </div>
           <button type="submit" className="btn btn-primary btn-block">
-            Send order on WhatsApp
+            {byCard ? `Pay ${money(t.total)} (demo)` : "Send order on WhatsApp"}
           </button>
           <p className="fine">
-            This opens WhatsApp with your order filled in. Press send there to
-            place it. Chana confirms your order and arranges payment with you.
+            {byCard
+              ? "Demo mode: nothing is charged. Chana is alerted and confirms your order."
+              : "This opens WhatsApp with your order filled in. Press send there to place it. Chana confirms your order and arranges payment with you."}
           </p>
         </aside>
       </form>

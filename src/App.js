@@ -15,6 +15,7 @@ import NotFound from "./pages/NotFound";
 import Corporate from "./pages/Corporate";
 import WhatsAppFab from "./components/WhatsAppFab";
 import DesignPage from "./designs/DesignPage";
+import Dashboard from "./pages/Dashboard";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -57,6 +58,7 @@ function App() {
         <Routes>
           {/* Review-only design directions; they bring their own header and footer. */}
           <Route path="/designs/:id" element={<main id="main"><DesignPage /></main>} />
+          <Route path="/dashboard" element={<main id="main"><Dashboard /></main>} />
           <Route path="*" element={<Shop />} />
         </Routes>
         <WhatsAppFab />

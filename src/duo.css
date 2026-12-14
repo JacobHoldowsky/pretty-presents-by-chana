@@ -120,3 +120,60 @@ h3 { font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacin
 /* Pages that set their own heading colours */
 .d-ribbon h1, .d-black h1 { color: inherit; }
 .home-duo .section-head h2 { font-weight: 800; }
+
+/* Demo payment step */
+.demo-tag { padding: 4px 10px; border-radius: 999px; background: var(--gold); color: var(--ink); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.demo-note { padding: 12px 16px; border: 2px dashed var(--ink); border-radius: 14px; background: #fff8e6; font-size: 0.9rem; }
+.demo-card { margin-top: 16px; }
+.demo-card input[readonly] { background: var(--mist); color: var(--ink-soft); }
+.method:has(input:disabled) { opacity: 0.6; cursor: not-allowed; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* Chana's order dashboard */
+.dash-top { background: var(--teal-deep); color: #fff; }
+.dash-bar { display: flex; align-items: center; gap: 20px; min-height: 72px; }
+.dash-bar img { width: 116px; }
+.dash-bar strong { font-size: 0.9rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-right: auto; }
+.dash-bar a { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.dash-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 24px 0; }
+.dash-tiles li { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; background: #fff; border: 2px solid var(--ink); border-radius: 20px; box-shadow: 6px 6px 0 var(--blush); }
+.dash-tiles b { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+.dash-tiles span { font-size: 0.85rem; color: var(--ink-soft); }
+.dash-tiles .tile-bill { box-shadow: 6px 6px 0 var(--gold); }
+.dash-tiles .tile-paid { box-shadow: 6px 6px 0 var(--teal); }
+.dash-tiles .tile-paid b { color: var(--teal-deep); }
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start; margin: 22px 0; }
+.dash-list { display: grid; gap: 10px; }
+.dash-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; width: 100%; padding: 14px 16px; text-align: left; background: #fff; border: 2px solid var(--line); border-radius: 16px; cursor: pointer; }
+.dash-row:hover { border-color: var(--ink); }
+.dash-row[aria-pressed="true"] { border-color: var(--ink); box-shadow: 5px 5px 0 var(--gold); }
+.dash-row-main, .dash-row-side { display: flex; flex-direction: column; min-width: 0; }
+.dash-row-main .muted { font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dash-row-side { align-items: flex-end; font-weight: 700; }
+.dash-row-side .muted { font-size: 0.8rem; font-weight: 400; }
+.dash-row-tags { grid-column: 1 / -1; display: flex; gap: 8px; }
+.badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--ink); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.badge-new { background: var(--ink); color: #fff; }
+.badge-in-progress { background: var(--blush); }
+.badge-delivered { background: #fff; }
+.badge-paid { background: var(--teal); border-color: var(--teal); color: #fff; }
+.badge-bill { background: var(--gold); }
+.dash-detail { display: grid; gap: 14px; position: sticky; top: 16px; }
+.dash-detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dash-detail-head h2 { font-size: 1.4rem; margin-top: 4px; }
+.dash-contact { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+.dash-facts { margin: 0; display: grid; gap: 8px; font-size: 0.92rem; }
+.dash-facts div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; }
+.dash-facts dt { font-weight: 700; }
+.dash-facts dd { margin: 0; color: var(--ink-soft); }
+.dash-pay { display: grid; gap: 12px; }
+.dash-amount { margin-top: 0; max-width: 200px; }
+.dash-alert summary { cursor: pointer; font-weight: 700; font-size: 0.9rem; }
+.dash-alert pre { margin: 10px 0 6px; padding: 14px; background: var(--mist); border-radius: 12px; font: inherit; font-size: 0.86rem; white-space: pre-wrap; }
+.dash-empty { padding: 20px 4px; }
+@media (max-width: 900px) {
+  .dash-tiles { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dash-grid { grid-template-columns: 1fr; }
+  .dash-detail { position: static; }
+  .dash-facts div { grid-template-columns: 1fr; gap: 0; }
+}
