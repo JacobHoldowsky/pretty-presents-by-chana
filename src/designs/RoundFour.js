@@ -10,7 +10,7 @@ import { TESTIMONIALS } from "./shared";
 
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const Tags = () => (
+export const Tags = () => (
   <p className="rb-tags">
     <span>Corporate</span>
     <span>Special occasions</span>
@@ -18,7 +18,7 @@ const Tags = () => (
   </p>
 );
 
-const Actions = () => (
+export const Actions = () => (
   <div className="rb-actions">
     <Link className="rb-btn rb-btn-white" to="/catalog">
       Shop gift packages
@@ -33,8 +33,7 @@ const Actions = () => (
 
 const DIAL = ["shabbos-set", "serenity", "host-package", "pamper-up", "thank-my-teacher", "youre-the-bomb", "home-and-kitchen", "shabbos-set-2"];
 
-export function Dial() {
-  useTitle("Design 4A: Dial");
+export function DialStage({ full }) {
   const gifts = pick(DIAL);
   const n = gifts.length;
   const step = 360 / n;
@@ -63,17 +62,8 @@ export function Dial() {
   };
 
   return (
-    <div className="d-ribbon rv-gold r4-dial">
-      <RibbonHeader home="/designs/r4-dial" />
-      <section className="r4-dial-hero">
-        <div className="rb-wrap r4-dial-copy">
-          <h1>
-            <strong>Send something meaningful</strong> to the people you love
-          </h1>
-          <Tags />
-        </div>
         <div
-          className="r4-stage"
+          className={`r4-stage${full ? " r4-stage-full" : ""}`}
           onMouseEnter={() => setHold(true)}
           onMouseLeave={() => setHold(false)}
           onFocus={() => setHold(true)}
@@ -98,6 +88,7 @@ export function Dial() {
               </button>
             ))}
           </div>
+          <i className="r4-hub rb-bow" aria-hidden="true" />
           <div className="r4-pick" aria-live={auto ? "off" : "polite"}>
             <p className="r4-count">
               {String(active + 1).padStart(2, "0")} <i>/</i> {String(n).padStart(2, "0")}
@@ -118,6 +109,22 @@ export function Dial() {
             </div>
           </div>
         </div>
+  );
+}
+
+export function Dial() {
+  useTitle("Design 4A: Dial");
+  return (
+    <div className="d-ribbon rv-gold r4-dial">
+      <RibbonHeader home="/designs/r4-dial" />
+      <section className="r4-dial-hero">
+        <div className="rb-wrap r4-dial-copy">
+          <h1>
+            <strong>Send something meaningful</strong> to the people you love
+          </h1>
+          <Tags />
+        </div>
+        <DialStage />
       </section>
       <RibbonTerms />
       <section className="rb-wrap rb-section">
@@ -137,7 +144,7 @@ export function Dial() {
 
 /* ───── 4B Cutout: bright, with her gifts cut into the headline itself ───── */
 
-const Cut = ({ src, shape }) => (
+export const Cut = ({ src, shape }) => (
   <span className={`r4-cut r4-cut-${shape}`} aria-hidden="true">
     <img src={src} alt="" />
   </span>
@@ -145,7 +152,7 @@ const Cut = ({ src, shape }) => (
 
 const SHAPES = ["arch", "bowl", "pill", "leaf", "bowl", "arch", "leaf", "pill"];
 
-function ShapeCard({ product: p, shape, tone }) {
+export function ShapeCard({ product: p, shape, tone }) {
   return (
     <article className={`r4-shape-card r4-tone-${tone}`}>
       <Link to={`/gift/${p.slug}`} className={`r4-frame r4-frame-${shape}`} tabIndex={-1} aria-hidden="true">
@@ -265,8 +272,7 @@ function trailPaths(n) {
   return { wide, narrow };
 }
 
-export function Trail() {
-  useTitle("Design 4C: Trail");
+export function TrailRoad({ start }) {
   const gifts = pick(TRAIL);
   const n = gifts.length;
   const ref = useRef(null);
@@ -306,20 +312,8 @@ export function Trail() {
   );
 
   return (
-    <div className="d-ribbon rv-gold r4-trail">
-      <RibbonHeader home="/designs/r4-trail" />
-      <section className="r4-trail-hero">
-        <div className="rb-wrap">
-          <h1>
-            Send something <em>meaningful</em>
-            <span>to the people you love</span>
-          </h1>
-          <Tags />
-          <Actions />
-          <img className="r4-trail-seal" src="/logo512.png" alt="" width="512" height="512" />
-        </div>
-      </section>
       <section className="r4-trail-road" ref={ref} style={{ "--p": progress }} aria-label="The collection">
+        {start}
         {ribbon("r4-ribbon r4-ribbon-ghost")}
         <div className="r4-ribbon-clip" aria-hidden="true">
           {ribbon("r4-ribbon")}
@@ -351,6 +345,26 @@ export function Trail() {
           </Link>
         </div>
       </section>
+  );
+}
+
+export function Trail() {
+  useTitle("Design 4C: Trail");
+  return (
+    <div className="d-ribbon rv-gold r4-trail">
+      <RibbonHeader home="/designs/r4-trail" />
+      <section className="r4-trail-hero">
+        <div className="rb-wrap">
+          <h1>
+            Send something <em>meaningful</em>
+            <span>to the people you love</span>
+          </h1>
+          <Tags />
+          <Actions />
+          <img className="r4-trail-seal" src="/logo512.png" alt="" width="512" height="512" />
+        </div>
+      </section>
+      <TrailRoad />
       <RibbonTerms />
       <RibbonByo />
       <section className="r4-trail-quotes">

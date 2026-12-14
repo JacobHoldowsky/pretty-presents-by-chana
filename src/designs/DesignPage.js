@@ -9,6 +9,7 @@ import BlackLabel from "./BlackLabel";
 import { RibbonGiftBox, RibbonGold, RibbonPhoto } from "./RibbonVariants";
 import { GoldGala, GoldOrbit, GoldSealed } from "./GoldVariants";
 import { Cutout, Dial, Trail } from "./RoundFour";
+import { BlendDay, BlendDuo, BlendNight } from "./RoundFive";
 import { DesignSwitcher } from "./shared";
 import "./designs.css";
 
@@ -34,6 +35,9 @@ function DesignPage() {
   else if (id === "r4-dial") body = <Dial />;
   else if (id === "r4-cutout") body = <Cutout />;
   else if (id === "r4-trail") body = <Trail />;
+  else if (id === "r5-day") body = <BlendDay />;
+  else if (id === "r5-night") body = <BlendNight />;
+  else if (id === "r5-duo") body = <BlendDuo />;
   else
     return (
       <>
