@@ -70,3 +70,10 @@ test("shipping orders never state a final total", () => {
   expect(msg).toContain("Total before shipping: $184");
   expect(msg).not.toMatch(/^Total: /m);
 });
+
+test("inquiry message skips empty answers", () => {
+  const { buildInquiry } = require("./order");
+  expect(buildInquiry("Custom gift request", [["Name", " Dina "], ["Budget", ""], ["Occasion", "Birthday"]])).toBe(
+    "Custom gift request\n\nName: Dina\nOccasion: Birthday"
+  );
+});

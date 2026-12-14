@@ -109,3 +109,13 @@ export const EMPTY_FORM = {
   giftMessage: "",
   notes: "",
 };
+
+// A short enquiry (custom gift, corporate order) as a WhatsApp message.
+// rows: [label, value] pairs; empty values are left out.
+export function buildInquiry(heading, rows) {
+  const lines = rows
+    .map(([label, value]) => [label, String(value || "").trim()])
+    .filter(([, value]) => value)
+    .map(([label, value]) => `${label.replace(/\?$/, "")}: ${value}`);
+  return [heading, "", ...lines].join("\n");
+}

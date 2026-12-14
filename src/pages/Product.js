@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { BUILD_YOUR_OWN, findProduct, PRODUCTS, productImage } from "../data/products";
-import { whatsappLink } from "../data/site";
 import { useCart } from "../lib/CartContext";
 import { money } from "../lib/order";
 import ProductCard from "../components/ProductCard";
 import Qty from "../components/Qty";
 import NotFound from "./NotFound";
+import InquiryForm from "../components/InquiryForm";
+import useTitle from "../lib/useTitle";
 
 const TERMS = [
   "Cellophane wrapping included",
@@ -25,7 +26,17 @@ function Crumbs({ name }) {
   );
 }
 
+const BYO_FIELDS = [
+  { name: "name", label: "Your name", required: true, autoComplete: "name" },
+  { name: "recipient", label: "Who is it for?", required: true, hint: "For example: my sister, a teacher, a new mom." },
+  { name: "occasion", label: "Occasion" },
+  { name: "budget", label: "Budget" },
+  { name: "date", label: "Needed by", type: "date", min: new Date().toISOString().slice(0, 10) },
+  { name: "ideas", label: "What should go in it?", type: "textarea", wide: true, hint: "Favorite colors, items to include, photos or a message you want added." },
+];
+
 function BuildYourOwn() {
+  useTitle("Build your own gift");
   return (
     <div className="wrap page">
       <Crumbs name={BUILD_YOUR_OWN.name} />
@@ -52,14 +63,8 @@ function BuildYourOwn() {
               Chana confirms the price, then it’s ready for pickup, delivery or shipping.
             </li>
           </ol>
-          <a
-            className="btn btn-primary btn-block"
-            href={whatsappLink("Hi Chana! I'd like to build a custom gift box.")}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Start on WhatsApp
-          </a>
+          <h2 className="mini-head">Tell Chana about the gift</h2>
+          <InquiryForm idPrefix="byo" heading="Custom gift request" fields={BYO_FIELDS} submitLabel="Send request on WhatsApp" />
           <ul className="terms">
             {TERMS.map((t) => (
               <li key={t}>{t}</li>
@@ -77,6 +82,7 @@ function Product() {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [options, setOptions] = useState({});
+  useTitle(slug === BUILD_YOUR_OWN.slug ? "Build your own gift" : product ? product.name : "Page not found");
 
   if (slug === BUILD_YOUR_OWN.slug) return <BuildYourOwn />;
   if (!product) return <NotFound />;
@@ -98,6 +104,20 @@ function Product() {
 
   return (
     <div className="wrap page" key={product.slug}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: product.name,
+            description: `${product.blurb} Includes: ${product.contents.join(", ")}.`,
+            image: productImage(product.slug),
+            brand: { "@type": "Brand", name: "Pretty Presents by Chana" },
+            offers: { "@type": "Offer", price: product.price, priceCurrency: "USD" },
+          }),
+        }}
+      />
       <Crumbs name={product.name} />
       <div className="pdp">
         <div className="pdp-media">

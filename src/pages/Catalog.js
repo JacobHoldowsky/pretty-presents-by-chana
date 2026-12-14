@@ -1,11 +1,22 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import useTitle from "../lib/useTitle";
 import { BUILD_YOUR_OWN, CATEGORIES, PRODUCTS, productImage } from "../data/products";
 import ProductCard from "../components/ProductCard";
 
 function Catalog() {
-  const [category, setCategory] = useState("All");
-  const shown = category === "All" ? PRODUCTS : PRODUCTS.filter((p) => p.category === category);
+  const [params, setParams] = useSearchParams();
+  const [sort, setSort] = useState("featured");
+  const requested = params.get("category");
+  const category = CATEGORIES.includes(requested) ? requested : "All";
+  const setCategory = (c) => setParams(c === "All" ? {} : { category: c }, { replace: true });
+  useTitle(category === "All" ? "Shop gift packages" : category);
+
+  const filtered = category === "All" ? PRODUCTS : PRODUCTS.filter((p) => p.category === category);
+  const shown =
+    sort === "featured"
+      ? filtered
+      : [...filtered].sort((a, b) => (sort === "low" ? a.price - b.price : b.price - a.price));
 
   return (
     <div className="wrap page">
@@ -18,12 +29,27 @@ function Catalog() {
         </p>
       </header>
 
-      <div className="chips" role="group" aria-label="Filter by category">
-        {["All", ...CATEGORIES].map((c) => (
-          <button key={c} type="button" className="chip" aria-pressed={category === c} onClick={() => setCategory(c)}>
-            {c}
-          </button>
-        ))}
+      <div className="toolbar">
+        <div className="chips" role="group" aria-label="Filter by category">
+          {["All", ...CATEGORIES].map((c) => (
+            <button key={c} type="button" className="chip" aria-pressed={category === c} onClick={() => setCategory(c)}>
+              {c}
+            </button>
+          ))}
+        </div>
+        <div className="sort">
+          <span className="fine" aria-live="polite">
+            {shown.length} {shown.length === 1 ? "gift" : "gifts"}
+          </span>
+          <label htmlFor="catalog-sort" className="sr-only">
+            Sort gifts
+          </label>
+          <select id="catalog-sort" value={sort} onChange={(e) => setSort(e.target.value)}>
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
       </div>
 
       <div className="grid">

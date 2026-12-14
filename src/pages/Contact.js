@@ -1,8 +1,10 @@
 import React from "react";
+import useTitle from "../lib/useTitle";
 import { SITE, whatsappLink } from "../data/site";
 import { InstagramIcon, PhoneIcon, WhatsAppIcon } from "../components/Icons";
 
 function Contact() {
+  useTitle("Contact");
   return (
     <div className="wrap page">
       <header className="page-head">

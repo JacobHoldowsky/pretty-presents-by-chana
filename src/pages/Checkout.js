@@ -3,6 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { DELIVERY_METHODS, whatsappLink } from "../data/site";
 import { productImage } from "../data/products";
 import { useCart } from "../lib/CartContext";
+import Field from "../components/Field";
+import useTitle from "../lib/useTitle";
 import { buildOrderMessage, EMPTY_FORM, makeReference, money, totals } from "../lib/order";
 
 const FORM_KEY = "ppc-checkout-v1";
@@ -21,22 +23,11 @@ function today() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-function Field({ id, label, optional, hint, children }) {
-  return (
-    <div className="field">
-      <label htmlFor={id}>
-        {label} {optional && <span className="optional">optional</span>}
-      </label>
-      {children}
-      {hint && <p className="fine">{hint}</p>}
-    </div>
-  );
-}
-
 function Checkout() {
   const { lines, clear } = useCart();
   const navigate = useNavigate();
   const [form, setForm] = useState(loadForm);
+  useTitle("Checkout");
 
   const update = (patch) =>
     setForm((prev) => {

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { SITE } from "../data/site";
 import { money } from "../lib/order";
+import useTitle from "../lib/useTitle";
 import { LAST_ORDER_KEY } from "./Checkout";
 
 function loadOrder() {
@@ -15,6 +16,7 @@ function loadOrder() {
 function OrderSent() {
   const [order] = useState(loadOrder);
   const [copied, setCopied] = useState(false);
+  useTitle("Order sent");
 
   if (!order) {
     return (

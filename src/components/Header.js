@@ -6,6 +6,7 @@ import { BagIcon, CloseIcon, MenuIcon } from "./Icons";
 const LINKS = [
   { to: "/catalog", label: "Shop" },
   { to: "/gift/build-your-own", label: "Build your own" },
+  { to: "/corporate", label: "Corporate" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];

@@ -15,6 +15,7 @@ function Footer() {
           <h2>Shop</h2>
           <Link to="/catalog">All gifts</Link>
           <Link to="/gift/build-your-own">Build your own</Link>
+          <Link to="/corporate">Corporate gifting</Link>
           <Link to="/about">About</Link>
           <Link to="/contact">Contact</Link>
         </nav>

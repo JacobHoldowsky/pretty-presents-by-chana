@@ -12,6 +12,8 @@ import OrderSent from "./pages/OrderSent";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import Corporate from "./pages/Corporate";
+import WhatsAppFab from "./components/WhatsAppFab";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -37,12 +39,14 @@ function App() {
             <Route path="/gift/:slug" element={<Product />} />
             <Route path="/checkout" element={<Checkout />} />
             <Route path="/order-sent" element={<OrderSent />} />
+            <Route path="/corporate" element={<Corporate />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />
+        <WhatsAppFab />
         <CartDrawer />
       </CartProvider>
     </Router>

@@ -13,4 +13,6 @@ Storefront for Pretty Presents by Chana: catalog, bag and checkout. Built with C
 - `src/lib/order.js`: totals and the order message sent to WhatsApp
 - `public/img/`: product and gallery photos
 
+Custom gift and corporate requests (`src/components/InquiryForm.js`) also go to WhatsApp.
+
 Checkout sends the finished order to Chana as a pre-filled WhatsApp message; payment is arranged with her directly. No card payments are taken on the site.

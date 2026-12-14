@@ -1,7 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import useTitle from "../lib/useTitle";
 
 function About() {
+  useTitle("About");
   return (
     <div className="wrap page about">
       <div className="about-copy">
